@@ -14,7 +14,7 @@ for (const id in RAIL) {
   const L = LINES[id] = { id, name: q.n.replace(/（.*/, ''), zh: (q.z || q.n).replace(/[（(].*/, ''), st, k: q.k, u: q.u, h0: q.h0, map: q.m, ...m, kind: m.kind || 'rail', cars: q.cars || 2, car: m.car || 20, acc: m.acc || .9 };
   if (id === 'Enoden.Enoden') L.name = '江ノ電', L.zh = '江之島電鐵'; if (id === 'Toei.Arakawa') L.name = '都電荒川線', L.zh = '都電荒川線'; if (id === 'Tobu.TobuSkytree') L.zh = '晴空塔線'; if (id === 'Tobu.TobuUrbanPark') L.zh = '都市公園線'; if (id === 'TokyoMonorail.HanedaAirport') L.name = '東京モノレール', L.zh = '東京單軌電車';
   L.svc = []; for (const [t, c, s] of q.ty) if (s.length > 1 && !L.svc.some(v => v.key === t || (v.stops ? v.stops.length : st.length) === s.length && (v.stops || st.map((_, i) => i)).every((x, i) => x === s[i]))) L.svc.push({ key: t, n: TYPE[t][0], z: TYPE[t][1], c: c || '#5b6166', stops: s.length === st.length ? null : s });
-  if (!L.svc.length || L.svc[0].stops && L.svc[0].stops.length < st.length && !L.svc.some(v => !v.stops)) L.svc.unshift({ key: 'Local', n: '各駅停車', z: '各站停車', c: '#5b6166', stops: null });
+  if (!m.noLocal) if (!L.svc.length || L.svc[0].stops && L.svc[0].stops.length < st.length && !L.svc.some(v => !v.stops)) L.svc.unshift({ key: 'Local', n: '各駅停車', z: '各站停車', c: '#5b6166', stops: null });
   if (L.kind !== 'rail') for (const v of L.svc) if (v.key === 'Local') v.n = '普通', v.z = '普通';
   for (const [n, z, c, s, lv, cars, v] of m.ext || []) L.svc.push({ key: n, n, z, c, stops: s.map(x => st.findIndex(a => a.n === x)).sort((a, b) => a - b), lv, cars: cars || undefined, v, acc: LIV[lv].t === 'ltd' ? .62 : undefined });
 }
